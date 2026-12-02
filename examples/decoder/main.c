@@ -237,6 +237,9 @@ typedef struct
     /* Disable reference retention */
     UWORD32 u4_disable_ref_retention;
 
+    /* Enable base-layer fallback decoding (0: reject, 1: decode base layer) */
+    UWORD32 u4_enable_base_layer_fallback;
+
     /* Active threads present*/
     UWORD32 i4_active_threads;
 
@@ -296,6 +299,7 @@ typedef enum
     ENABLE_YUV_FORMAT,
     ENABLE_HBD,
     DISABLE_REF_RETENTION,
+    ENABLE_BASE_LAYER_FALLBACK,
     KEEP_THREADS_ACTIVE,
 }ARGUMENT_T;
 
@@ -368,6 +372,8 @@ static const argument_t argument_mapping[] =
         "Enable High Bit Depth (10-bit) decoding\n" },
     { "--",  "--disable_ref_retention", DISABLE_REF_RETENTION,
         "Disable reference retention\n" },
+    { "--",  "--enable_base_layer_fallback", ENABLE_BASE_LAYER_FALLBACK,
+        "Enable base-layer fallback for multi-layer streams (0: reject with fatal error, 1: decode base layer)\n" },
     {"--", "--keep_threads_active", KEEP_THREADS_ACTIVE,
         "Keep threads active"},
 };
@@ -1372,6 +1378,10 @@ void parse_argument(vid_dec_ctx_t *ps_app_ctx, CHAR *argument, CHAR *value)
             sscanf(value, "%d", &ps_app_ctx->u4_disable_ref_retention);
             break;
 
+        case ENABLE_BASE_LAYER_FALLBACK:
+            sscanf(value, "%d", &ps_app_ctx->u4_enable_base_layer_fallback);
+            break;
+
         case KEEP_THREADS_ACTIVE:
             sscanf(value, "%d", &ps_app_ctx->i4_active_threads);
             break;
@@ -1923,6 +1933,7 @@ int main(WORD32 argc, CHAR *argv[])
     s_app_ctx.i4_active_threads = 1;
     s_app_ctx.u4_enable_hbd = 1;
     s_app_ctx.u4_disable_ref_retention = 0;
+    s_app_ctx.u4_enable_base_layer_fallback = 0;
     s_app_ctx.u4_total_bytes_allocated = 0;
     s_app_ctx.fps = DEFAULT_FPS;
     file_pos = 0;
@@ -2205,6 +2216,7 @@ int main(WORD32 argc, CHAR *argv[])
             s_create_ip.u4_enable_yuv_formats = s_app_ctx.u4_enable_yuv_formats;
             s_create_ip.u4_enable_hbd = s_app_ctx.u4_enable_hbd;
             s_create_ip.u4_disable_ref_retention = s_app_ctx.u4_disable_ref_retention;
+            s_create_ip.u4_enable_base_layer_fallback = s_app_ctx.u4_enable_base_layer_fallback;
             s_create_ip.u4_keep_threads_active = s_app_ctx.i4_active_threads;
 
 

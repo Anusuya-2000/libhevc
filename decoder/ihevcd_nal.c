@@ -340,8 +340,12 @@ IHEVCD_ERROR_T ihevcd_nal_unit(codec_t *ps_codec)
 
     if((0 == ps_codec->i4_slice_error) && (s_nal.i1_nuh_layer_id > 0))
     {
-        ps_codec->i4_error_code = IHEVCD_UNSUPPORTED_MULTILAYER;
-        return (IHEVCD_ERROR_T)IHEVCD_UNSUPPORTED_MULTILAYER;
+        if(0 == ps_codec->u4_enable_base_layer_fallback)
+        {
+            ps_codec->i4_error_code = IHEVCD_UNSUPPORTED_MULTILAYER;
+            return (IHEVCD_ERROR_T)IHEVCD_UNSUPPORTED_MULTILAYER;
+        }
+        return IHEVCD_IGNORE_SLICE;
     }
 
     if(ps_codec->i4_slice_error)

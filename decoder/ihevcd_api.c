@@ -2481,6 +2481,18 @@ WORD32 ihevcd_create(iv_obj_t *ps_codec_obj,
     ps_codec->u4_enable_hbd = ps_create_ip->u4_enable_hbd;
     ps_codec->u4_disable_ref_retention = ps_create_ip->u4_disable_ref_retention;
 
+    if(ps_create_ip->s_ivd_create_ip_t.u4_size >=
+       offsetof(ihevcd_cxa_create_ip_t, u4_enable_base_layer_fallback) +
+                       sizeof(ps_create_ip->u4_enable_base_layer_fallback))
+    {
+        ps_codec->u4_enable_base_layer_fallback =
+                        ps_create_ip->u4_enable_base_layer_fallback;
+    }
+    else
+    {
+        ps_codec->u4_enable_base_layer_fallback = 0;
+    }
+
     ret = ihevcd_init(ps_codec);
 
     TRACE_INIT(NULL);

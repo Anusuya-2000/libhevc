@@ -1425,7 +1425,7 @@ IHEVCD_ERROR_T ihevcd_parse_vps(codec_t *ps_codec)
 
     BITS_PARSE("vps_max_layers_minus1", value, ps_bitstrm, 6);
     //ps_vps->i1_vps_max_layers = value + 1;
-    if(value > 0)
+    if((value > 0) && (0 == ps_codec->u4_enable_base_layer_fallback))
     {
         ps_codec->i4_error_code = IHEVCD_UNSUPPORTED_MULTILAYER;
         return (IHEVCD_ERROR_T)IHEVCD_UNSUPPORTED_MULTILAYER;
@@ -2102,7 +2102,7 @@ IHEVCD_ERROR_T ihevcd_parse_sps(codec_t *ps_codec)
         // main-rext 8-bit profiles require these fields to be off
         return IHEVCD_INVALID_PARAMETER;
     }
-    if(ps_sps->i1_sps_multilayer_extension_flag)
+    if(ps_sps->i1_sps_multilayer_extension_flag && (0 == ps_codec->u4_enable_base_layer_fallback))
     {
         return (IHEVCD_ERROR_T)IHEVCD_UNSUPPORTED_MULTILAYER;
     }
@@ -2111,7 +2111,7 @@ IHEVCD_ERROR_T ihevcd_parse_sps(codec_t *ps_codec)
         return IHEVCD_UNSUPPORTED_TOOL_SET;
     }
 #else
-    if(ps_sps->i1_sps_multilayer_extension_flag)
+    if(ps_sps->i1_sps_multilayer_extension_flag && (0 == ps_codec->u4_enable_base_layer_fallback))
     {
         return (IHEVCD_ERROR_T)IHEVCD_UNSUPPORTED_MULTILAYER;
     }
@@ -2857,7 +2857,7 @@ IHEVCD_ERROR_T ihevcd_parse_pps(codec_t *ps_codec)
         return IHEVCD_INVALID_PARAMETER;
     }
 
-    if(ps_pps->i1_pps_multilayer_extension_flag)
+    if(ps_pps->i1_pps_multilayer_extension_flag && (0 == ps_codec->u4_enable_base_layer_fallback))
     {
         return (IHEVCD_ERROR_T)IHEVCD_UNSUPPORTED_MULTILAYER;
     }
@@ -2867,7 +2867,7 @@ IHEVCD_ERROR_T ihevcd_parse_pps(codec_t *ps_codec)
         return IHEVCD_UNSUPPORTED_TOOL_SET;
     }
 #else
-    if(ps_pps->i1_pps_multilayer_extension_flag)
+    if(ps_pps->i1_pps_multilayer_extension_flag && (0 == ps_codec->u4_enable_base_layer_fallback))
     {
         return (IHEVCD_ERROR_T)IHEVCD_UNSUPPORTED_MULTILAYER;
     }

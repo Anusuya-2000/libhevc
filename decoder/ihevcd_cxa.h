@@ -230,6 +230,16 @@ typedef struct {
      *    without reorder delay.
      */
     UWORD32                                 u4_disable_ref_retention;
+
+    /**
+     * Controls handling of multi-layer (e.g. MV-HEVC) streams.
+     *
+     * Values and corresponding behavior:
+     * 0: Reject multi-layer streams with fatal IHEVCD_UNSUPPORTED_MULTILAYER.
+     * 1: Ignore nuh_layer_id > 0 NAL units and allow base-layer multilayer
+     *    extension flags to decode the base layer.
+     */
+    UWORD32                                 u4_enable_base_layer_fallback;
 }ihevcd_cxa_create_ip_t;
 
 

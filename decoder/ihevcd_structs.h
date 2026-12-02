@@ -2088,6 +2088,11 @@ struct _codec_t
     UWORD32 u4_disable_ref_retention;
 
     /**
+     * Controls multi-layer stream handling (0: reject, 1: decode base layer)
+     */
+    UWORD32 u4_enable_base_layer_fallback;
+
+    /**
      * Pointer to hold TU data for a set of CTBs or a picture
      */
     void *pv_tu_data;
